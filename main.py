@@ -27,6 +27,12 @@ def main() -> None:
         raise SystemExit("entry text is empty")
     if len(text) > 1000:
         raise SystemExit("entry text is %d chars, over the 1000-char cap" % len(text))
+    # The kit requires the letter itself (the paragraph after the company
+    # line) to run 150-400 characters; fail loudly instead of entering a
+    # record whose letter is out of range.
+    letter = text.split("\n\n")[1]
+    if not 150 <= len(letter) <= 400:
+        raise SystemExit("letter body is %d chars, outside the 150-400 range" % len(letter))
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(text + "\n")
